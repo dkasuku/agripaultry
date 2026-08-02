@@ -5,8 +5,8 @@ import "./globals.css";
 const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-comfortaa" });
 
 export const metadata: Metadata = {
-  title: "Alicia Phone Store — Phones & Electronics",
-  description: "Premium phones, gadgets, and electronics. Fast delivery, secure checkout, and expert support.",
+  title: "DopeDuka — Poultry, Goats, Sheep & Livestock Supplies",
+  description: "Vaccinated day-old chicks, chicken, ducks, turkeys, goats, sheep and rabbits — with the feeds and equipment to raise them. Farm-gate prices, health records, same-day delivery across Kenya.",
   icons: {
     icon: "/Phoneplacelg.png",
   },

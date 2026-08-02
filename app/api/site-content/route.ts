@@ -6,43 +6,43 @@ const CONTENT_FILE = path.join(process.cwd(), "lib", "site-content.json");
 
 const DEFAULT_CONTENT = {
   deliveryBanner: {
-    text: "Delivery from KSh 100 around Juja town",
+    text: "Livestock delivery from KSh 100 around Juja town",
     helpText: "Need help? Call +254 724 126 009",
     enabled: true,
   },
   heroSection: {
-    badge: "The Alicia Promo",
-    title: "Technology that feels like yours.",
-    subtitle: "Real products from the brands you know. Thoughtfully selected, clearly priced and ready to deliver.",
-    ctaPrimary: "Shop featured",
-    ctaSecondary: "Browse collection",
+    badge: "The DopeDuka Promise",
+    title: "From the farm, to your door.",
+    subtitle: "Vaccinated day-old chicks, chicken, ducks, turkeys, goats, sheep and rabbits — with the feeds and equipment to keep them, from farms around Juja.",
+    ctaPrimary: "Shop livestock",
+    ctaSecondary: "Browse the farm",
     enabled: true,
   },
   promoCards: [
-    { id: "promo-1", title: "Gaming, upgraded", detail: "Headsets, controllers & more", tone: "from-[#22103c] to-[#833c9e]", category: "Gaming", enabled: true },
-    { id: "promo-2", title: "Sound without limits", detail: "Wireless audio for every day", tone: "from-[#0c2a1c] to-[#147243]", category: "Audio", enabled: true },
+    { id: "promo-1", title: "Start your flock", detail: "Day-old chicks & point-of-lay", tone: "from-[#5c3a0e] to-[#d99b2b]", category: "Chicks", enabled: true },
+    { id: "promo-2", title: "Goats & sheep", detail: "Breeding stock and meat weight", tone: "from-[#0c2a1c] to-[#147243]", category: "Goats", enabled: true },
   ],
   motionBanner: [
-    { id: "mb-1", title: "COUNTRY WIDE DELIVERY", subtitle: "Fast Delivery", enabled: true },
-    { id: "mb-2", title: "GREAT PRICES", subtitle: "Best Price Guarantee", enabled: true },
-    { id: "mb-3", title: "SUPPORT 24/7", subtitle: "Get In Touch With Us", enabled: true },
-    { id: "mb-4", title: "QUALITY GUARANTEE", subtitle: "Original Product", enabled: true },
+    { id: "mb-1", title: "SAME-DAY DELIVERY", subtitle: "Penned and dispatched today", enabled: true },
+    { id: "mb-2", title: "FARM-GATE PRICES", subtitle: "No middleman markup", enabled: true },
+    { id: "mb-3", title: "SUPPORT 24/7", subtitle: "Talk to a real farmer", enabled: true },
+    { id: "mb-4", title: "VACCINATED STOCK", subtitle: "Certified hatcheries only", enabled: true },
   ],
   headerNav: [
     { id: "nav-home", label: "Home", href: "/", enabled: true },
-    { id: "nav-blog", label: "Blog", href: "/blog", enabled: true },
+    { id: "nav-blog", label: "Farm Journal", href: "/blog", enabled: true },
   ],
   footer: {
-    description: "Premium phones and practical technology for every day in Kenya.",
-    shopWithConfidence: "Secure checkout · Verified products · Fast delivery",
+    description: "Vaccinated poultry, goats, sheep and rabbits — with the feeds and equipment to raise them — for farmers across Kenya.",
+    shopWithConfidence: "Secure checkout · Vaccinated stock · Health records provided",
     phone: "+254 724 126 009",
-    email: "aliciaphoneplaceke@gmail.com",
+    email: "hello@dopeduka.co.ke",
   },
   sectionTags: [
-    { id: "tag-featured", label: "Featured Products", heading: "Featured products", subheading: "Chosen for you", enabled: true },
-    { id: "tag-brands", label: "Phone Brand Showcase", heading: "Your next phone, your way", subheading: "Shop by phone brand", enabled: true },
+    { id: "tag-featured", label: "Featured Products", heading: "Fresh on the farm", subheading: "Picked for you", enabled: true },
+    { id: "tag-brands", label: "Farm Showcase", heading: "Straight from the boma", subheading: "Shop by farm line", enabled: true },
     { id: "tag-categories", label: "Category Grid", heading: "Start with a category", subheading: "Explore by need", enabled: true },
-    { id: "tag-catalog", label: "Product Catalog", heading: "Trending now", subheading: "Curated collection", enabled: true },
+    { id: "tag-catalog", label: "Product Catalog", heading: "Available now", subheading: "On the farm today", enabled: true },
   ],
 };
 

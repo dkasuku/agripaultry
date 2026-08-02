@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import type { Cart, CartItem } from "@/lib/api/types";
 
-const COOKIE = "alicia_cart";
+const COOKIE = "dopeduka_cart";
 
 function emptyCart(): Cart {
   return { session_id: "", items: [], subtotal: 0, total: 0, item_count: 0 };

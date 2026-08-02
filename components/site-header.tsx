@@ -5,56 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "./cart-provider";
 import type { SiteContent } from "@/lib/site-content";
-
-type SubItem = { name: string; slug: string };
-type MenuItem = { name: string; slug: string; subcategories: SubItem[] };
-
-const menuItems: MenuItem[] = [
-  { name: "Samsung", slug: "samsung", subcategories: [
-    { name: "Galaxy S Series", slug: "samsung-galaxy-s" },
-    { name: "Galaxy A Series", slug: "samsung-galaxy-a" },
-    { name: "Galaxy Z Fold", slug: "samsung-galaxy-z" },
-    { name: "Galaxy Tab", slug: "samsung-galaxy-tab" },
-  ]},
-  { name: "Apple", slug: "apple", subcategories: [
-    { name: "iPhone", slug: "apple-iphone" },
-    { name: "iPad", slug: "apple-ipad" },
-    { name: "Apple Watch", slug: "apple-watch" },
-    { name: "AirPods", slug: "apple-airpods" },
-    { name: "MacBook", slug: "apple-macbook" },
-  ]},
-  { name: "Smartphones", slug: "smartphones", subcategories: [
-    { name: "Samsung Phones", slug: "samsung-phones" },
-    { name: "iPhone", slug: "iphone" },
-    { name: "Tecno", slug: "tecno" },
-    { name: "Google Pixel", slug: "google-pixel" },
-  ]},
-  { name: "Mobile Accessories", slug: "mobile-accessories", subcategories: [
-    { name: "Chargers", slug: "chargers" },
-    { name: "Power Banks", slug: "power-banks" },
-    { name: "Phone Cases", slug: "phone-cases" },
-    { name: "Cables", slug: "cables" },
-    { name: "Screen Protectors", slug: "screen-protectors" },
-  ]},
-  { name: "Audio", slug: "audio", subcategories: [
-    { name: "Wireless Headphones", slug: "wireless-headphones" },
-    { name: "Earbuds", slug: "earbuds" },
-    { name: "Bluetooth Speakers", slug: "bluetooth-speakers" },
-    { name: "Wired Headphones", slug: "wired-headphones" },
-  ]},
-  { name: "Tablets", slug: "tablets", subcategories: [
-    { name: "iPad", slug: "ipad" },
-    { name: "Samsung Galaxy Tab", slug: "samsung-galaxy-tab-tablets" },
-    { name: "Android Tablets", slug: "android-tablets" },
-  ]},
-  { name: "Content Creator Kit", slug: "content-creator-kit", subcategories: [
-    { name: "Microphones", slug: "microphones" },
-    { name: "Ring Lights", slug: "ring-lights" },
-    { name: "Tripods", slug: "tripods" },
-    { name: "Portable SSDs", slug: "portable-ssds" },
-    { name: "Webcams", slug: "webcams" },
-  ]},
-];
+import { menuItems } from "@/lib/nav";
 
 export function SiteHeader({ siteContent }: { siteContent?: SiteContent }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -111,7 +62,7 @@ export function SiteHeader({ siteContent }: { siteContent?: SiteContent }) {
 
           <Link href="/" className="flex shrink-0 items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteContent?.logoUrl || "/Phoneplacelg.png"} alt="Alicia Phone Store" className="h-16 w-auto max-w-[220px] object-contain" />
+            <img src={siteContent?.logoUrl || "/Phoneplacelg.png"} alt="DopeDuka" className="h-16 w-auto max-w-[220px] object-contain" />
           </Link>
 
           <form onSubmit={handleSearch} className="hidden flex-1 md:block">
@@ -120,7 +71,7 @@ export function SiteHeader({ siteContent }: { siteContent?: SiteContent }) {
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
                 className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm outline-none"
-                placeholder="Search phones, audio and accessories"
+                placeholder="Search chicks, chicken, goats, sheep and feeds"
               />
               <button type="submit" className="bg-[#147243] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0d5933]">Search</button>
             </label>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Privacy Policy — Alicia Phone Place" };
+export const metadata = { title: "Privacy Policy — DopeDuka" };
 
 export default function PrivacyPolicyPage() {
   return (
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <div className="mt-8 space-y-6 text-sm leading-7 text-[#0f172a]/80">
           <section>
             <h2 className="font-bold text-[#0f172a]">1. Introduction</h2>
-            <p className="mt-2">Alicia Phone Place (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a phone and technology store located in Juja, Kenya. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or purchase products from us.</p>
+            <p className="mt-2">DopeDuka (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a livestock supplier based in Juja, Kenya. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or purchase products from us.</p>
           </section>
 
           <section>
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">If you have any questions about this Privacy Policy, please contact us:</p>
             <ul className="mt-2 list-disc pl-5">
               <li>Phone / WhatsApp: +254 724 126 009</li>
-              <li>Email: aliciaphoneplaceke@gmail.com</li>
+              <li>Email: hello@dopeduka.co.ke</li>
               <li>Location: Juja town, Kenya</li>
             </ul>
           </section>

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export async function POST(request: Request) {
   const body = (await request.json()) as { password?: unknown };
   const password = typeof body.password === "string" ? body.password : "";
-  const adminPassword = process.env.ADMIN_PASSWORD || "alicia2026";
+  const adminPassword = process.env.ADMIN_PASSWORD || "dopeduka2026";
 
   if (!password) {
     return NextResponse.json({ error: "Please enter a password." }, { status: 400 });

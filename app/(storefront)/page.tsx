@@ -7,7 +7,7 @@ import { getSiteContent } from "@/lib/site-content";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  let storeInfo: StoreInfo = { id: "alicia-phone-store", name: "Alicia Phone Store", description: "Premium phones, gadgets, and electronics delivered fast. Trusted tech, expert support, secure checkout.", currency: "KES" };
+  let storeInfo: StoreInfo = { id: "dopeduka", name: "DopeDuka", description: "Vaccinated poultry, goats, sheep and rabbits with the feeds to raise them. Farm-gate prices, expert advice, secure checkout.", currency: "KES" };
   let catalog: Product[] = [];
   let categories: Category[] = [];
   let setupMessage: string | null = null;

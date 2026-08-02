@@ -13,8 +13,8 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const post = findBlogPost(slug);
-  if (!post) return { title: "Post not found — Alicia Phone Store" };
-  return { title: `${post.title} — Alicia Phone Store`, description: post.excerpt };
+  if (!post) return { title: "Post not found — DopeDuka" };
+  return { title: `${post.title} — DopeDuka`, description: post.excerpt };
 }
 
 export default async function BlogPostPage({ params }: Params) {

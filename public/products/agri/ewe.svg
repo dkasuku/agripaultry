@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="ewe illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2F8F1"/>
+      <stop offset="100%" stop-color="#DFEFE1"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="674" rx="236" ry="30" fill="#0F3D26" opacity="0.13"/><g transform="translate(330 452) scale(1.02)">
+      <!-- legs: started high so the body always overlaps the top of them -->
+      <path d="M-86 4 v160 M-44 12 v152 M52 12 v152 M96 4 v160" stroke="#2d2a25" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path d="M-86 164 h4 M-44 164 h4 M52 164 h4 M96 164 h4" stroke="#33291F" stroke-width="26" stroke-linecap="round" fill="none"/>
+      <!-- tail -->
+      <path d="M-140 -38 q-34 -14 -44 12 q26 22 48 8 z" fill="#beb9ae"/>
+      <path d="M-150 -34 q-16 -46 26 -58 q-4 -48 52 -44 q26 -34 74 -12 q52 -18 70 26 q44 10 30 60 q16 44 -30 56 q-6 44 -60 34 q-40 22 -80 2 q-54 8 -60 -38 q-38 -12 -22 -26 z" fill="#EDE7DA"/>
+       <path d="M-150 -34 q-16 -46 26 -58 q-4 -48 52 -44 q26 -34 74 -12 q52 -18 70 26 q44 10 30 60 q16 44 -30 56 q-6 44 -60 34 q-40 22 -80 2 q-54 8 -60 -38 q-38 -12 -22 -26 z" fill="url(#bodyShade)"/>
+      <!-- neck and head -->
+      <path d="M96 -34 q34 -46 58 -66 q34 20 18 60 q-14 34 -42 46 z" fill="#EDE7DA"/>
+      <g transform="translate(168 -104)">
+        
+        <path d="M-46 -30 q46 -34 92 -6 q22 42 -6 78 q-46 26 -84 -6 q-24 -34 -2 -66 z" fill="#3E3A34"/>
+        <path d="M-46 -30 q46 -34 92 -6 q22 42 -6 78 q-46 26 -84 -6 q-24 -34 -2 -66 z" fill="url(#bodyShade)"/>
+        <path d="M-40 -34 q-46 -22 -62 -6 q22 26 60 22 z" fill="#33302b"/>
+        <path d="M40 -22 q46 -18 62 12 q-10 34 -58 26 z" fill="#38342f"/>
+        <ellipse cx="94" cy="-2" rx="12" ry="9" fill="#24221e"/>
+        <circle cx="26" cy="-14" r="9" fill="#22201C"/>
+        <circle cx="29" cy="-17" r="3" fill="#FFFFFF" opacity="0.85"/>
+        
+      </g>
+    </g>
+</svg>

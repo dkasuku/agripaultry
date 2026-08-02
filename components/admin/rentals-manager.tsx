@@ -191,7 +191,7 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
   }
 
   function remove(id: string) {
-    if (!confirm("Delete this rental record?")) return;
+    if (!confirm("Delete this pre-order record?")) return;
     setRentals((prev) => prev.filter((r) => r.id !== id));
   }
 
@@ -272,11 +272,11 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-[#0f172a]">Lipa Pole Pole — Rental Management</h2>
-          <p className="text-sm text-[#64748b]">{rentals.length} rental records · {activeCount} active · {pendingCount} pending · {money(totalCollected)} collected · {money(totalOutstanding)} outstanding</p>
+          <h2 className="text-2xl font-bold text-[#0f172a]">Batch Pre-orders — Deposits &amp; Balances</h2>
+          <p className="text-sm text-[#64748b]">{rentals.length} pre-orders · {activeCount} active · {pendingCount} pending · {money(totalCollected)} collected · {money(totalOutstanding)} outstanding</p>
         </div>
         <Button onClick={openCreate}>
-          <Plus className="mr-2 h-4 w-4" /> New rental
+          <Plus className="mr-2 h-4 w-4" /> New pre-order
         </Button>
       </div>
 
@@ -363,13 +363,13 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
                 <TableRow>
                   <TableCell colSpan={10} className="text-center text-[#64748b] py-12">
                     <Smartphone className="mx-auto mb-2 h-8 w-8 text-[#cbd5e1]" />
-                    No rental records yet. Click &ldquo;New rental&rdquo; to create one.
+                    No pre-orders yet. Click &ldquo;New pre-order&rdquo; to create one.
                   </TableCell>
                 </TableRow>
               )}
             </TableBody>
           </Table>
-          <Pagination state={paging} label="rentals" />
+          <Pagination state={paging} label="pre-orders" />
         </CardContent>
       </Card>
 
@@ -377,18 +377,18 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit rental" : "New Lipa Pole Pole rental"}</DialogTitle>
+            <DialogTitle>{editing ? "Edit pre-order" : "New batch pre-order"}</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="product">Rental product *</Label>
+              <Label htmlFor="product">Pre-order product *</Label>
               <select
                 id="product"
                 value={form.product_id}
                 onChange={(e) => onProductSelect(e.target.value)}
                 className="flex h-10 w-full rounded-md border border-[#166534]/30 bg-white px-3 py-2 text-sm"
               >
-                <option value="">Select a rental product…</option>
+                <option value="">Select a pre-order product…</option>
                 {rentalProducts.map((p) => (
                   <option key={p.id} value={p.id}>{p.name} — {money(p.sales_price || p.price)}</option>
                 ))}
@@ -485,7 +485,7 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="p-type">Product type</Label>
-                <Input id="p-type" value={form.product_type} onChange={(e) => setForm({ ...form, product_type: e.target.value })} placeholder="phone, tablet, etc." />
+                <Input id="p-type" value={form.product_type} onChange={(e) => setForm({ ...form, product_type: e.target.value })} placeholder="chicks, eggs, broilers, etc." />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="r-status">Status</Label>
@@ -504,7 +504,7 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
 
             <div className="grid gap-2">
               <Label htmlFor="r-notes">Notes</Label>
-              <Textarea id="r-notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Additional details about the rental agreement…" />
+              <Textarea id="r-notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Batch size, hatch date, collection notes…" />
             </div>
           </div>
           <DialogFooter>
@@ -581,7 +581,7 @@ export function RentalsManager({ initialRentals, products }: { initialRentals: R
           {detailRecord && (
             <>
               <DialogHeader>
-                <DialogTitle>Rental Details — {detailRecord.customer_name}</DialogTitle>
+                <DialogTitle>Pre-order Details — {detailRecord.customer_name}</DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

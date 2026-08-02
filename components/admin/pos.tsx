@@ -205,10 +205,10 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
     </style></head><body>
       <div class="receipt">
         <div class="logo">
-          <img src="/Phoneplacelg.png" alt="Alicia Phone Place" onerror="this.style.display='none'"/>
-          <h1>ALICIA PHONE PLACE</h1>
+          <img src="/Phoneplacelg.png" alt="DopeDuka" onerror="this.style.display='none'"/>
+          <h1>DOPEDUKA</h1>
           <p>Juja Town, Kenya · +254 724 126 009</p>
-          <p>aliciaphoneplaceke@gmail.com</p>
+          <p>hello@dopeduka.co.ke</p>
         </div>
         <div class="divider"></div>
         <div class="meta">
@@ -227,9 +227,9 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
         </div>
         <div class="footer">
           <strong>Thank you for shopping with us!</strong><br/>
-          Goods once sold are not returnable unless defective.<br/>
-          Returns accepted within 7 days with receipt.<br/>
-          <br/>Powered by Alicia Phone Place POS
+          Check perishables before you leave the counter.<br/>
+          Unopened dry goods returnable within 7 days with receipt.<br/>
+          <br/>Powered by DopeDuka POS
         </div>
       </div>
       <script>window.onload=function(){window.print()}</script>
@@ -275,10 +275,10 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
     </style></head><body>
       <div class="receipt">
         <div class="logo">
-          <img src="/Phoneplacelg.png" alt="Alicia Phone Place" onerror="this.style.display='none'"/>
-          <h1>ALICIA PHONE PLACE</h1>
+          <img src="/Phoneplacelg.png" alt="DopeDuka" onerror="this.style.display='none'"/>
+          <h1>DOPEDUKA</h1>
           <p>Juja Town, Kenya · +254 724 126 009</p>
-          <p>aliciaphoneplaceke@gmail.com</p>
+          <p>hello@dopeduka.co.ke</p>
         </div>
         <div class="divider"></div>
         <div class="meta">
@@ -297,9 +297,9 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
         </div>
         <div class="footer">
           <strong>Thank you for shopping with us!</strong><br/>
-          Goods once sold are not returnable unless defective.<br/>
-          Returns accepted within 7 days with receipt.<br/>
-          <br/>Powered by Alicia Phone Place POS
+          Check perishables before you leave the counter.<br/>
+          Unopened dry goods returnable within 7 days with receipt.<br/>
+          <br/>Powered by DopeDuka POS
         </div>
       </div>
     </body></html>`;
@@ -381,7 +381,7 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
           {paging.visible.map((p) => {
             const price = Number(p.sales_price || p.price);
-            const isRental = p.product_type === "rental";
+            const isPreOrder = p.product_type === "rental";
             const outOfStock = p.stock === 0;
             return (
               <button
@@ -397,9 +397,9 @@ export function POS({ initialProducts }: { initialProducts: Product[] }) {
                   ) : (
                     <ShoppingCart className="h-7 w-7 text-[#166534]/30" />
                   )}
-                  {isRental && (
+                  {isPreOrder && (
                     <span className="absolute left-1 top-1 rounded-full bg-[#fbbf24] px-1.5 py-0.5 text-[7px] font-black uppercase tracking-wider text-[#78350f] sm:text-[8px]">
-                      Lipa Pole Pole
+                      Pre-order
                     </span>
                   )}
                 </div>

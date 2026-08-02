@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="drinker illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2F8F1"/>
+      <stop offset="100%" stop-color="#DFEFE1"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="664" rx="190" ry="28" fill="#0F3D26" opacity="0.13"/><g transform="translate(400 470) scale(1)">
+      <path d="M-92 -220 q92 -44 184 0 l-26 210 h-132 z" fill="#E3453C"/>
+      <path d="M-92 -220 q92 -44 184 0 l-26 210 h-132 z" fill="url(#clothShade)"/>
+      <rect x="-16" y="-286" width="32" height="70" rx="14" fill="#a3322b"/>
+      <ellipse cx="0" cy="-10" rx="150" ry="46" fill="#F4C542"/>
+      <ellipse cx="0" cy="-24" rx="150" ry="46" fill="#f6ce60"/>
+      <ellipse cx="0" cy="-24" rx="104" ry="30" fill="#be9a33"/>
+      <ellipse cx="0" cy="-26" rx="86" ry="22" fill="#BFE3F5" opacity="0.8"/>
+    </g>
+</svg>

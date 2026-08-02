@@ -4,8 +4,8 @@ import { blogPosts } from "@/lib/blog";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Blog — Alicia Phone Store",
-  description: "Tech reviews, buying guides and comparisons from the Alicia Phone Store team.",
+  title: "Farm Journal — DopeDuka",
+  description: "Poultry guides, storage advice and buying tips from the DopeDuka farm team.",
 };
 
 export default function BlogPage() {
@@ -17,9 +17,9 @@ export default function BlogPage() {
     <main className="min-h-screen bg-[#f7f8f5] text-[#17251f]">
       <section className="border-b border-[#dbe5dc] bg-[#e9f7ec]">
         <div className="mx-auto max-w-7xl px-5 py-12">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#18864e]">Alicia blog</p>
-          <h1 className="mt-3 font-display text-4xl font-black tracking-[-0.06em] text-[#123625] sm:text-5xl">Tech insights & reviews</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-[#466451]">Expert reviews, buying guides and comparisons to help you choose the right phone, tablet and accessories.</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#18864e]">DopeDuka farm journal</p>
+          <h1 className="mt-3 font-display text-4xl font-black tracking-[-0.06em] text-[#123625] sm:text-5xl">Notes from the farm</h1>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-[#466451]">Practical poultry guides, storage advice and buying tips from the people who raise and pack what we sell.</p>
         </div>
       </section>
 

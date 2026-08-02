@@ -11,7 +11,7 @@ load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "postgresql://localhost:5432/alicia_phone_place")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "postgresql://localhost:5432/dopeduka")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # Managed Postgres drops idle connections, which otherwise surface as a 500 on
 # the first request after a quiet spell. Test the connection before handing it
@@ -66,7 +66,7 @@ class Product(db.Model):
     status = db.Column(db.String(20), default="active")  # active, draft, inactive
     stock = db.Column(db.Integer, default=0)
     low_stock_threshold = db.Column(db.Integer, default=5)
-    # "sale" for outright purchase, "rental" for Lipa Pole Pole.
+    # "sale" for stock that is ready today, "rental" for pre-ordered batches.
     product_type = db.Column(db.String(20), default="sale")
     rental_terms = db.Column(db.Text, nullable=True)
     # Which channels the product appears in. Hidden from both = shop record only.
@@ -828,13 +828,13 @@ def stats():
 @app.get("/api/store")
 def store_info():
     return jsonify({
-        "id": "alicia-phone-store",
-        "name": "Alicia Phone Store",
-        "description": "Premium phones, gadgets, and electronics delivered fast. Trusted tech, expert support, secure checkout.",
+        "id": "dopeduka",
+        "name": "DopeDuka",
+        "description": "Vaccinated poultry, goats, sheep and rabbits with the feeds to raise them. Farm-gate prices, expert advice, secure checkout.",
         "currency": "KES",
         "logo": "/Phoneplacelg.png",
-        "email": "hello@aliciaphonestore.com",
-        "phone": "+254700000000",
+        "email": "hello@dopeduka.co.ke",
+        "phone": "+254724126009",
     })
 
 
@@ -846,8 +846,8 @@ def seed_data():
         return
 
     categories_data = [
-        "Samsung", "Apple", "Smartphones", "Mobile Accessories",
-        "Audio", "Gaming", "Tablets", "Content Creator Kit",
+        "Chicks", "Chicken", "Ducks & Turkeys", "Eggs",
+        "Goats", "Sheep", "Rabbits", "Animal Feeds", "Farm Inputs",
     ]
     cats = {}
     for name in categories_data:
@@ -857,25 +857,76 @@ def seed_data():
 
     import json
 
+    def art(key):
+        return [f"/products/agri/{key}.svg"]
+
+    # product_type "rental" marks pre-orders: stock hatched, selected or
+    # slaughtered to order and collected on a confirmed date.
     products_data = [
-        {"name": "Samsung Galaxy S24 Ultra", "categories": ["Samsung", "Smartphones"], "price": 169999, "sales_price": 159999, "stock": 10, "sku": "SGS24U-256", "description": "6.8\" QHD+ AMOLED, 200MP camera, 5000mAh, Snapdragon 8 Gen 3, 12GB RAM, 256GB storage", "images": ["https://images.unsplash.com/photo-1705585175110-d25f92c183aa?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Samsung Galaxy S24+", "categories": ["Samsung", "Smartphones"], "price": 129999, "sales_price": 124999, "stock": 12, "sku": "SGS24P-256", "description": "6.7\" Dynamic AMOLED, 50MP camera, 4900mAh, 12GB RAM, 256GB storage", "images": ["https://images.unsplash.com/photo-1705530292519-ec81f2ace70d?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "iPhone 16 Pro Max", "categories": ["Apple", "Smartphones"], "price": 189999, "sales_price": 184999, "stock": 8, "sku": "IP16PM-256", "description": "6.9\" Super Retina XDR, A18 Pro chip, 48MP camera, titanium design", "images": ["https://images.unsplash.com/photo-1727013884184-b313982327f3?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "iPhone 16 Pro", "categories": ["Apple", "Smartphones"], "price": 159999, "sales_price": 154999, "stock": 10, "sku": "IP16P-128", "description": "6.3\" Super Retina XDR, A18 Pro chip, 48MP camera system", "images": ["https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Tecno Camon 30 Premier", "categories": ["Smartphones"], "price": 54999, "sales_price": 51999, "stock": 15, "sku": "TCC30P-512", "description": "6.77\" 120Hz AMOLED, 50MP triple camera, 5G, 70W charging", "images": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Google Pixel 8 Pro", "categories": ["Smartphones"], "price": 119999, "sales_price": 114999, "stock": 7, "sku": "GPX8P-128", "description": "6.7\" LTPO OLED, Google Tensor G3, advanced AI camera", "images": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "AirPods Pro 2", "categories": ["Apple", "Audio"], "price": 34999, "sales_price": 32999, "stock": 20, "sku": "APP2-USB", "description": "Active noise cancellation, spatial audio, USB-C charging", "images": ["https://images.unsplash.com/photo-1664271294066-2dfd418b15b1?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Samsung Galaxy Tab S9", "categories": ["Samsung", "Tablets"], "price": 94999, "sales_price": 89999, "stock": 9, "sku": "SGTS9-128", "description": "11\" Dynamic AMOLED 2X, Snapdragon 8 Gen 2, S Pen included", "images": ["https://images.unsplash.com/photo-1661595676830-2a0a1ccab283?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "iPad Air M2", "categories": ["Apple", "Tablets"], "price": 94999, "sales_price": 89999, "stock": 8, "sku": "IPDA-M2-128", "description": "11\" Liquid Retina, M2 chip, Apple Pencil support", "images": ["https://images.unsplash.com/photo-1636345554479-ecdf092d122f?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Sony WH-1000XM5", "categories": ["Audio"], "price": 49999, "sales_price": 46999, "stock": 11, "sku": "SNYXM5-BLK", "description": "Industry-leading noise canceling, 30-hour battery, premium comfort", "images": ["https://images.unsplash.com/photo-1733041055704-da53567e49da?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Anker Soundcore Liberty 4 NC", "categories": ["Audio"], "price": 12999, "sales_price": 10999, "stock": 25, "sku": "ANK-L4NC", "description": "Adaptive active noise cancelling, 10-hour battery, wireless earbuds", "images": ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Razer BlackShark V2 Pro", "categories": ["Gaming"], "price": 24999, "sales_price": 22999, "stock": 14, "sku": "RBV2P-XBX", "description": "Wireless gaming headset, THX 7.1 surround sound, 24-hour battery", "images": ["https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Xbox Wireless Controller", "categories": ["Gaming"], "price": 16999, "sales_price": 14999, "stock": 18, "sku": "XBX-CTRL-BLK", "description": "Ergonomic wireless controller for Xbox and PC", "images": ["https://images.unsplash.com/photo-1592286927505-1def25115558?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Rode Wireless GO II", "categories": ["Content Creator Kit"], "price": 39999, "sales_price": 36999, "stock": 10, "sku": "RODE-WG2", "description": "Dual-channel wireless microphone system with onboard recording", "images": ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Ulanzi 18\" RGB Ring Light", "categories": ["Content Creator Kit"], "price": 8999, "sales_price": 7499, "stock": 16, "sku": "ULZ-RGB18", "description": "Adjustable color temperature, phone mount, tripod compatible", "images": ["https://images.unsplash.com/photo-1606986628253-49e0c7c5b4d9?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Anker 65W GaN Charger", "categories": ["Mobile Accessories"], "price": 4999, "sales_price": 4499, "stock": 30, "sku": "ANK-65W-GAN", "description": "Compact 65W USB-C charger, powers laptop, phone and accessories", "images": ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Spigen Tough Armor Case", "categories": ["Mobile Accessories"], "price": 2499, "sales_price": 1999, "stock": 40, "sku": "SPG-TA-UNI", "description": "Dual-layer shock absorption phone case with built-in kickstand", "images": ["https://images.unsplash.com/photo-1601593396740-987b76b26a72?auto=format&fit=crop&w=1200&q=85"]},
-        {"name": "Belkin MagSafe 3-in-1 Charger", "categories": ["Mobile Accessories"], "price": 12999, "sales_price": 10999, "stock": 13, "sku": "BLK-M3W", "description": "Wireless charging stand for iPhone, Apple Watch and AirPods", "images": ["https://images.unsplash.com/photo-1611170407651-65737bbadd58?auto=format&fit=crop&w=1200&q=85"]},
+        # Chicks
+        {"name": "Improved Kienyeji Day-Old Chicks", "categories": ["Chicks"], "price": 130, "sales_price": 120, "stock": 900, "sku": "CHK-KIE-DOC", "product_type": "rental", "rental_terms": "Booked per batch of 50 \u00b7 collect on the hatch date", "description": "Vaccinated improved kienyeji day-old chicks from a KEBS-certified hatchery", "images": art("kienyeji-chicks")},
+        {"name": "Layer Day-Old Chicks (Isa Brown)", "categories": ["Chicks"], "price": 160, "sales_price": 145, "stock": 700, "sku": "CHK-LAY-DOC", "product_type": "rental", "rental_terms": "Booked per batch of 50 \u00b7 collect on the hatch date", "description": "Isa Brown layer chicks bred for high egg output", "images": art("day-old-chicks")},
+        {"name": "Broiler Day-Old Chicks", "categories": ["Chicks"], "price": 110, "sales_price": 99, "stock": 1200, "sku": "CHK-BRO-DOC", "product_type": "rental", "rental_terms": "Booked per batch of 100 \u00b7 collect on the hatch date", "description": "Fast-growing broiler chicks ready for market in six weeks", "images": art("broiler-chicks")},
+        {"name": "One-Month-Old Kienyeji Chicks", "categories": ["Chicks"], "price": 320, "sales_price": 295, "stock": 380, "sku": "CHK-KIE-1M", "description": "Brooded for four weeks and fully vaccinated", "images": art("kienyeji-chicks")},
+        {"name": "Two-Month-Old Kienyeji Growers", "categories": ["Chicks", "Chicken"], "price": 550, "sales_price": 520, "stock": 210, "sku": "CHK-GRW-2M", "description": "Strong growers past the risky brooding weeks", "images": art("growers")},
+
+        # Chicken
+        {"name": "Point-of-Lay Pullets (18 Weeks)", "categories": ["Chicken"], "price": 1250, "sales_price": 1150, "stock": 160, "sku": "PLT-POL-18", "description": "Isa Brown pullets laying within a fortnight of arrival", "images": art("layer-hen")},
+        {"name": "Mature Kienyeji Hen (Live)", "categories": ["Chicken"], "price": 1400, "sales_price": 1300, "stock": 95, "sku": "PLT-KIE-HEN", "description": "Free-range kienyeji hens raised on grain and greens", "images": art("kienyeji-hen")},
+        {"name": "Kienyeji Cockerel (Live)", "categories": ["Chicken"], "price": 1600, "sales_price": 1500, "stock": 60, "sku": "PLT-KIE-CCK", "description": "Well-built cockerels for breeding stock or the pot", "images": art("cockerel")},
+        {"name": "Live Broiler (1.8 - 2.2 kg)", "categories": ["Chicken"], "price": 900, "sales_price": 850, "stock": 240, "sku": "PLT-BRO-LIV", "description": "Market-weight broilers reared without growth hormones", "images": art("broiler")},
+        {"name": "Dressed Broiler Chicken (Whole)", "categories": ["Chicken"], "price": 780, "sales_price": 720, "stock": 130, "sku": "PLT-BRO-DRS", "description": "Cleaned, chilled and vacuum-packed whole broiler", "images": art("dressed-chicken")},
+        {"name": "Dressed Kienyeji Chicken (Whole)", "categories": ["Chicken"], "price": 1350, "sales_price": 1250, "stock": 70, "sku": "PLT-KIE-DRS", "description": "Firmer meat and deeper flavour than commercial birds", "images": art("dressed-kienyeji")},
+
+        # Ducks & Turkeys
+        {"name": "Day-Old Ducklings (Pekin)", "categories": ["Ducks & Turkeys"], "price": 220, "sales_price": 200, "stock": 300, "sku": "DUK-PEK-DOC", "product_type": "rental", "rental_terms": "Booked per batch of 25 \u00b7 collect on the hatch date", "description": "Pekin ducklings that grow fast on very little concentrated feed", "images": art("ducklings")},
+        {"name": "Mature Duck (Live)", "categories": ["Ducks & Turkeys"], "price": 1300, "sales_price": 1200, "stock": 85, "sku": "DUK-MAT-LIV", "description": "Full-grown table ducks, free-range reared", "images": art("duck")},
+        {"name": "Muscovy Duck (Live)", "categories": ["Ducks & Turkeys"], "price": 1600, "sales_price": 1500, "stock": 50, "sku": "DUK-MUS-LIV", "description": "Large Muscovy ducks, excellent brooders and foragers", "images": art("muscovy-duck")},
+        {"name": "Turkey Poults (4 Weeks)", "categories": ["Ducks & Turkeys"], "price": 850, "sales_price": 790, "stock": 140, "sku": "TRK-PLT-4W", "product_type": "rental", "rental_terms": "Booked per batch of 10 \u00b7 reared to 4 weeks before collection", "description": "Poults carried through the fragile first month", "images": art("turkey-poults")},
+        {"name": "Mature Turkey (Live, 6 - 9 kg)", "categories": ["Ducks & Turkeys"], "price": 5500, "sales_price": 5200, "stock": 40, "sku": "TRK-MAT-LIV", "description": "Grown table turkeys for festive season and events", "images": art("turkey")},
+        {"name": "Laying Quail (Pair)", "categories": ["Ducks & Turkeys"], "price": 900, "sales_price": 850, "stock": 70, "sku": "QAL-LAY-PR", "description": "Point-of-lay quail that start laying at six weeks", "images": art("quail")},
+
+        # Eggs
+        {"name": "Kienyeji Eggs - Tray of 30", "categories": ["Eggs"], "price": 620, "sales_price": 580, "stock": 240, "sku": "EGG-KIE-T30", "description": "Free-range kienyeji eggs with deep golden yolks", "images": art("egg-tray")},
+        {"name": "Grade A Eggs - Tray of 30", "categories": ["Eggs"], "price": 480, "sales_price": 450, "stock": 420, "sku": "EGG-GRA-T30", "description": "Clean, uniform Grade A table eggs candled before packing", "images": art("egg-tray-white")},
+        {"name": "Eggs - Full Crate (12 Trays)", "categories": ["Eggs"], "price": 5400, "sales_price": 5100, "stock": 85, "sku": "EGG-CRATE-12", "product_type": "rental", "rental_terms": "Wholesale crate \u00b7 packed to order for shops and bakeries", "description": "Full crate of 360 Grade A eggs at wholesale rates", "images": art("egg-crate")},
+        {"name": "Fertilised Hatching Eggs (Kienyeji)", "categories": ["Eggs"], "price": 45, "sales_price": 40, "stock": 600, "sku": "EGG-FRT-KIE", "product_type": "rental", "rental_terms": "Booked per 50 \u00b7 collected within 5 days of laying", "description": "Hatch rates above 80% when set within a week", "images": art("fertilised-eggs")},
+        {"name": "Duck Eggs - Tray of 30", "categories": ["Eggs"], "price": 900, "sales_price": 850, "stock": 90, "sku": "EGG-DUK-T30", "description": "Large duck eggs with rich yolks, a baker's favourite", "images": art("egg-tray")},
+        {"name": "Quail Eggs - Pack of 30", "categories": ["Eggs"], "price": 900, "sales_price": 840, "stock": 55, "sku": "EGG-QAL-P30", "description": "Speckled quail eggs prized for their nutrient density", "images": art("quail-eggs")},
+
+        # Goats
+        {"name": "Galla Doe (Breeding, 12 Months)", "categories": ["Goats"], "price": 14000, "sales_price": 13000, "stock": 24, "sku": "GOT-GAL-DOE", "product_type": "rental", "rental_terms": "Selected to order \u00b7 viewing arranged before collection", "description": "Galla does from a closed flock with good twinning and growth", "images": art("goat")},
+        {"name": "Toggenburg Dairy Doe (In Milk)", "categories": ["Goats"], "price": 32000, "sales_price": 30000, "stock": 12, "sku": "GOT-TOG-DOE", "product_type": "rental", "rental_terms": "Selected to order \u00b7 milk records shared before purchase", "description": "Toggenburg does giving 2 - 3 litres a day on good fodder", "images": art("dairy-goat")},
+        {"name": "Weaned Goat Kid (3 Months)", "categories": ["Goats"], "price": 6500, "sales_price": 6000, "stock": 45, "sku": "GOT-KID-3M", "description": "Weaned, dewormed kids ready to grow out on browse", "images": art("goat-kid")},
+        {"name": "Breeding Buck (Galla, 18 Months)", "categories": ["Goats"], "price": 24000, "sales_price": 22000, "stock": 10, "sku": "GOT-GAL-BCK", "product_type": "rental", "rental_terms": "Selected to order \u00b7 pedigree and health record provided", "description": "Proven Galla bucks for upgrading a local flock", "images": art("billy-goat")},
+        {"name": "Mature Meat Goat (Live, 30 - 35 kg)", "categories": ["Goats"], "price": 15000, "sales_price": 14000, "stock": 35, "sku": "GOT-MET-LIV", "description": "Grown meat goats for ceremonies, butcheries and events", "images": art("goat")},
+        {"name": "Dressed Goat Carcass (Whole)", "categories": ["Goats"], "price": 13500, "sales_price": 12500, "stock": 18, "sku": "GOT-DRS-WHL", "product_type": "rental", "rental_terms": "Slaughtered to order \u00b7 24 hours notice, delivered chilled", "description": "Whole dressed goat, cut to your specification", "images": art("goat-meat")},
+
+        # Sheep
+        {"name": "Dorper Ewe (Breeding, 12 Months)", "categories": ["Sheep"], "price": 16000, "sales_price": 15000, "stock": 22, "sku": "SHP-DOR-EWE", "product_type": "rental", "rental_terms": "Selected to order \u00b7 viewing arranged before collection", "description": "Dorper ewes that gain weight quickly and shed their wool", "images": art("ewe")},
+        {"name": "Dorper Ram (Breeding, 18 Months)", "categories": ["Sheep"], "price": 30000, "sales_price": 28000, "stock": 8, "sku": "SHP-DOR-RAM", "product_type": "rental", "rental_terms": "Selected to order \u00b7 pedigree and health record provided", "description": "Heavy-framed rams; one ram serves about thirty ewes", "images": art("ram")},
+        {"name": "Weaned Lamb (3 Months)", "categories": ["Sheep"], "price": 7500, "sales_price": 7000, "stock": 40, "sku": "SHP-LMB-3M", "description": "Weaned, vaccinated lambs ready to grow out on pasture", "images": art("lamb")},
+        {"name": "Mature Sheep (Live, 35 - 45 kg)", "categories": ["Sheep"], "price": 17000, "sales_price": 16000, "stock": 30, "sku": "SHP-MAT-LIV", "description": "Finished sheep for ceremonies and butcheries", "images": art("sheep")},
+        {"name": "Dressed Mutton Carcass (Whole)", "categories": ["Sheep"], "price": 15500, "sales_price": 14500, "stock": 15, "sku": "SHP-DRS-WHL", "product_type": "rental", "rental_terms": "Slaughtered to order \u00b7 24 hours notice, delivered chilled", "description": "Whole dressed sheep, butchered to your cut list", "images": art("mutton")},
+
+        # Rabbits
+        {"name": "New Zealand White Doe (Breeding)", "categories": ["Rabbits"], "price": 3500, "sales_price": 3200, "stock": 40, "sku": "RAB-NZW-DOE", "description": "Proven does: six litters a year on very little feed", "images": art("rabbit")},
+        {"name": "Breeding Buck (California)", "categories": ["Rabbits"], "price": 4000, "sales_price": 3700, "stock": 20, "sku": "RAB-CAL-BCK", "description": "Bucks kept unrelated to our does to avoid inbreeding", "images": art("rabbit")},
+        {"name": "Table Rabbit (Live, 2.5 kg)", "categories": ["Rabbits"], "price": 2200, "sales_price": 2000, "stock": 60, "sku": "RAB-TBL-LIV", "description": "Lean white meat at the lowest feed cost per kilo", "images": art("rabbit")},
+
+        # Animal Feeds
+        {"name": "Chick Mash 20 kg", "categories": ["Animal Feeds"], "price": 1600, "sales_price": 1500, "stock": 140, "sku": "FED-CHK-20", "description": "Starter mash for the first eight weeks, 20% crude protein", "images": art("chick-mash")},
+        {"name": "Growers Mash 50 kg", "categories": ["Animal Feeds"], "price": 3400, "sales_price": 3200, "stock": 90, "sku": "FED-GRW-50", "description": "Balanced ration for birds between eight and eighteen weeks", "images": art("growers-mash")},
+        {"name": "Layers Mash 50 kg", "categories": ["Animal Feeds"], "price": 3600, "sales_price": 3400, "stock": 110, "sku": "FED-LAY-50", "description": "Calcium-rich ration to hold peak lay and keep shells hard", "images": art("layers-mash")},
+        {"name": "Broiler Finisher 50 kg", "categories": ["Animal Feeds"], "price": 3800, "sales_price": 3600, "stock": 100, "sku": "FED-BRO-50", "description": "High-energy finisher for the last three weeks", "images": art("broiler-feed")},
+        {"name": "Goat & Sheep Dairy Meal 70 kg", "categories": ["Animal Feeds"], "price": 3200, "sales_price": 3000, "stock": 80, "sku": "FED-DRY-70", "description": "Concentrate for milking does and finishing lambs", "images": art("dairy-meal")},
+        {"name": "Boma Rhodes Hay Bale", "categories": ["Animal Feeds"], "price": 400, "sales_price": 350, "stock": 300, "sku": "FED-HAY-BL", "description": "Cured at flowering so the protein is still in the leaf", "images": art("hay")},
+        {"name": "Lucerne Hay Bale", "categories": ["Animal Feeds"], "price": 900, "sales_price": 850, "stock": 120, "sku": "FED-LUC-BL", "description": "High-protein lucerne for milking does and growing lambs", "images": art("lucerne")},
+        {"name": "Mineral Lick Block 5 kg", "categories": ["Animal Feeds", "Farm Inputs"], "price": 750, "sales_price": 690, "stock": 150, "sku": "FED-MIN-5K", "description": "Free-access block covering what browse leaves short", "images": art("mineral-lick")},
+
+        # Farm Inputs
+        {"name": "Poultry Drinker 5 L", "categories": ["Farm Inputs"], "price": 650, "sales_price": 590, "stock": 130, "sku": "INP-DRK-5L", "description": "Food-grade vacuum drinker serving about fifty birds", "images": art("drinker")},
+        {"name": "Tube Feeder 10 kg", "categories": ["Farm Inputs"], "price": 890, "sales_price": 820, "stock": 110, "sku": "INP-FDR-10", "description": "Hanging feeder with an anti-scratch lip that cuts spillage", "images": art("feeder")},
     ]
 
     for pd in products_data:
@@ -892,6 +943,8 @@ def seed_data():
             status="active",
             stock=pd.get("stock", 0),
             low_stock_threshold=5,
+            product_type=pd.get("product_type", "sale"),
+            rental_terms=pd.get("rental_terms"),
         )
         for cat_name in pd.get("categories", []):
             product.categories.append(cats[cat_name])
@@ -907,24 +960,53 @@ def reseed_images():
     import json
 
     image_map = {
-        "Samsung Galaxy S24 Ultra": ["https://images.unsplash.com/photo-1705585175110-d25f92c183aa?auto=format&fit=crop&w=1200&q=85"],
-        "Samsung Galaxy S24+": ["https://images.unsplash.com/photo-1705530292519-ec81f2ace70d?auto=format&fit=crop&w=1200&q=85"],
-        "iPhone 16 Pro Max": ["https://images.unsplash.com/photo-1727013884184-b313982327f3?auto=format&fit=crop&w=1200&q=85"],
-        "iPhone 16 Pro": ["https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=1200&q=85"],
-        "Tecno Camon 30 Premier": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85"],
-        "Google Pixel 8 Pro": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=85"],
-        "AirPods Pro 2": ["https://images.unsplash.com/photo-1664271294066-2dfd418b15b1?auto=format&fit=crop&w=1200&q=85"],
-        "Samsung Galaxy Tab S9": ["https://images.unsplash.com/photo-1661595676830-2a0a1ccab283?auto=format&fit=crop&w=1200&q=85"],
-        "iPad Air M2": ["https://images.unsplash.com/photo-1636345554479-ecdf092d122f?auto=format&fit=crop&w=1200&q=85"],
-        "Sony WH-1000XM5": ["https://images.unsplash.com/photo-1733041055704-da53567e49da?auto=format&fit=crop&w=1200&q=85"],
-        "Anker Soundcore Liberty 4 NC": ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1200&q=85"],
-        "Razer BlackShark V2 Pro": ["https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=1200&q=85"],
-        "Xbox Wireless Controller": ["https://images.unsplash.com/photo-1592286927505-1def25115558?auto=format&fit=crop&w=1200&q=85"],
-        "Rode Wireless GO II": ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=85"],
-        'Ulanzi 18" RGB Ring Light': ["https://images.unsplash.com/photo-1606986628253-49e0c7c5b4d9?auto=format&fit=crop&w=1200&q=85"],
-        "Anker 65W GaN Charger": ["https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=85"],
-        "Spigen Tough Armor Case": ["https://images.unsplash.com/photo-1601593396740-987b76b26a72?auto=format&fit=crop&w=1200&q=85"],
-        "Belkin MagSafe 3-in-1 Charger": ["https://images.unsplash.com/photo-1611170407651-65737bbadd58?auto=format&fit=crop&w=1200&q=85"],
+        "Improved Kienyeji Day-Old Chicks": ["/products/agri/kienyeji-chicks.svg"],
+        "Layer Day-Old Chicks (Isa Brown)": ["/products/agri/day-old-chicks.svg"],
+        "Broiler Day-Old Chicks": ["/products/agri/broiler-chicks.svg"],
+        "One-Month-Old Kienyeji Chicks": ["/products/agri/kienyeji-chicks.svg"],
+        "Two-Month-Old Kienyeji Growers": ["/products/agri/growers.svg"],
+        "Point-of-Lay Pullets (18 Weeks)": ["/products/agri/layer-hen.svg"],
+        "Mature Kienyeji Hen (Live)": ["/products/agri/kienyeji-hen.svg"],
+        "Kienyeji Cockerel (Live)": ["/products/agri/cockerel.svg"],
+        "Live Broiler (1.8 - 2.2 kg)": ["/products/agri/broiler.svg"],
+        "Dressed Broiler Chicken (Whole)": ["/products/agri/dressed-chicken.svg"],
+        "Dressed Kienyeji Chicken (Whole)": ["/products/agri/dressed-kienyeji.svg"],
+        "Day-Old Ducklings (Pekin)": ["/products/agri/ducklings.svg"],
+        "Mature Duck (Live)": ["/products/agri/duck.svg"],
+        "Muscovy Duck (Live)": ["/products/agri/muscovy-duck.svg"],
+        "Turkey Poults (4 Weeks)": ["/products/agri/turkey-poults.svg"],
+        "Mature Turkey (Live, 6 - 9 kg)": ["/products/agri/turkey.svg"],
+        "Laying Quail (Pair)": ["/products/agri/quail.svg"],
+        "Kienyeji Eggs - Tray of 30": ["/products/agri/egg-tray.svg"],
+        "Grade A Eggs - Tray of 30": ["/products/agri/egg-tray-white.svg"],
+        "Eggs - Full Crate (12 Trays)": ["/products/agri/egg-crate.svg"],
+        "Fertilised Hatching Eggs (Kienyeji)": ["/products/agri/fertilised-eggs.svg"],
+        "Duck Eggs - Tray of 30": ["/products/agri/egg-tray.svg"],
+        "Quail Eggs - Pack of 30": ["/products/agri/quail-eggs.svg"],
+        "Galla Doe (Breeding, 12 Months)": ["/products/agri/goat.svg"],
+        "Toggenburg Dairy Doe (In Milk)": ["/products/agri/dairy-goat.svg"],
+        "Weaned Goat Kid (3 Months)": ["/products/agri/goat-kid.svg"],
+        "Breeding Buck (Galla, 18 Months)": ["/products/agri/billy-goat.svg"],
+        "Mature Meat Goat (Live, 30 - 35 kg)": ["/products/agri/goat.svg"],
+        "Dressed Goat Carcass (Whole)": ["/products/agri/goat-meat.svg"],
+        "Dorper Ewe (Breeding, 12 Months)": ["/products/agri/ewe.svg"],
+        "Dorper Ram (Breeding, 18 Months)": ["/products/agri/ram.svg"],
+        "Weaned Lamb (3 Months)": ["/products/agri/lamb.svg"],
+        "Mature Sheep (Live, 35 - 45 kg)": ["/products/agri/sheep.svg"],
+        "Dressed Mutton Carcass (Whole)": ["/products/agri/mutton.svg"],
+        "New Zealand White Doe (Breeding)": ["/products/agri/rabbit.svg"],
+        "Breeding Buck (California)": ["/products/agri/rabbit.svg"],
+        "Table Rabbit (Live, 2.5 kg)": ["/products/agri/rabbit.svg"],
+        "Chick Mash 20 kg": ["/products/agri/chick-mash.svg"],
+        "Growers Mash 50 kg": ["/products/agri/growers-mash.svg"],
+        "Layers Mash 50 kg": ["/products/agri/layers-mash.svg"],
+        "Broiler Finisher 50 kg": ["/products/agri/broiler-feed.svg"],
+        "Goat & Sheep Dairy Meal 70 kg": ["/products/agri/dairy-meal.svg"],
+        "Boma Rhodes Hay Bale": ["/products/agri/hay.svg"],
+        "Lucerne Hay Bale": ["/products/agri/lucerne.svg"],
+        "Mineral Lick Block 5 kg": ["/products/agri/mineral-lick.svg"],
+        "Poultry Drinker 5 L": ["/products/agri/drinker.svg"],
+        "Tube Feeder 10 kg": ["/products/agri/feeder.svg"],
     }
     updated = 0
     for name, images in image_map.items():

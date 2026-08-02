@@ -40,7 +40,7 @@ const money = (value: number) => `KES ${Number(value || 0).toLocaleString()}`;
 
 export function buildOrderMessage(order: OrderSummary): string {
   const lines: string[] = [
-    "*NEW ORDER — Alicia Phone Place*",
+    "*NEW ORDER — DopeDuka*",
     `Order ref: ${order.reference}`,
     "",
     "*Items*",

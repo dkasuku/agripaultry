@@ -12,7 +12,7 @@ import {
   Receipt,
   ClipboardList,
   RotateCcw,
-  Smartphone,
+  CalendarClock,
   Truck,
   Percent,
   Bot,
@@ -54,7 +54,7 @@ const navItems: NavItem[] = [
       { href: "/admin/sales", label: "Sales History", icon: ClipboardList },
       { href: "/admin/discounts", label: "Discounts", icon: Percent },
       { href: "/admin/returns", label: "Returns", icon: RotateCcw },
-      { href: "/admin/rentals", label: "Lipa Pole Pole", icon: Smartphone },
+      { href: "/admin/rentals", label: "Batch Pre-orders", icon: CalendarClock },
     ],
   },
   {
@@ -165,7 +165,7 @@ export function AdminShell({ children, stats }: { children: React.ReactNode; sta
     { href: "/admin/sales", label: "Sales", icon: ClipboardList },
     { href: "/admin/discounts", label: "Discounts", icon: Percent },
     { href: "/admin/returns", label: "Returns", icon: RotateCcw },
-    { href: "/admin/rentals", label: "Lipa Pole Pole", icon: Smartphone },
+    { href: "/admin/rentals", label: "Batch Pre-orders", icon: CalendarClock },
     { href: "/admin/banners", label: "Banners & Content", icon: Image },
     { href: "/admin/shipping", label: "Shipping", icon: Truck },
     { href: "/admin/agents", label: "AI Agents", icon: Bot },
@@ -177,7 +177,7 @@ export function AdminShell({ children, stats }: { children: React.ReactNode; sta
       <aside className="hidden w-64 shrink-0 border-r border-[#166534]/15 bg-white md:flex md:flex-col">
         <div className="flex h-16 items-center gap-2 border-b border-[#166534]/15 px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Phoneplacelg.png" alt="Alicia Phone Store" className="h-16 w-auto max-w-[220px] object-contain" />
+          <img src="/Phoneplacelg.png" alt="DopeDuka" className="h-16 w-auto max-w-[220px] object-contain" />
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {navItems.map(renderNavItem)}
@@ -208,7 +208,7 @@ export function AdminShell({ children, stats }: { children: React.ReactNode; sta
         <header className="flex h-16 items-center justify-between border-b border-[#166534]/15 bg-white px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3 md:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/Phoneplacelg.png" alt="Alicia Phone Store" className="h-10 w-auto max-w-[140px] object-contain sm:h-14 sm:max-w-[200px]" />
+            <img src="/Phoneplacelg.png" alt="DopeDuka" className="h-10 w-auto max-w-[140px] object-contain sm:h-14 sm:max-w-[200px]" />
           </div>
           <h1 className="hidden text-lg font-bold text-[#0f172a] md:block">Admin Panel</h1>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">

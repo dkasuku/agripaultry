@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="egg-tray-white illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2F8F1"/>
+      <stop offset="100%" stop-color="#DFEFE1"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="656" rx="226" ry="32" fill="#0F3D26" opacity="0.13"/><g transform="translate(400 520) scale(1)">
+      <path d="M-200 40 h400 l-26 66 h-348 z" fill="#906946"/>
+      <ellipse cx="0" cy="40" rx="200" ry="44" fill="#B8875A"/>
+      <ellipse cx="0" cy="34" rx="182" ry="36" fill="#9e744d"/>
+      <g transform="translate(-124 0)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(-62 0)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(0 0)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(62 0)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(124 0)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(-110 -34)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(-48 -34)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(14 -34)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(76 -34)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g><g transform="translate(138 -34)">
+        <ellipse cx="0" cy="6" rx="26" ry="9" fill="#7A5535" opacity="0.35"/>
+        <ellipse cx="0" cy="-12" rx="26" ry="33" fill="#FAF6EE"/>
+        <ellipse cx="-8" cy="-22" rx="9" ry="13" fill="#FFFFFF" opacity="0.5"/>
+      </g>
+    </g>
+</svg>

@@ -13,7 +13,7 @@ function prettifySlug(slug: string) {
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  let storeInfo: StoreInfo = { id: "alicia-phone-store", name: "Alicia Phone Store", currency: "KES" };
+  let storeInfo: StoreInfo = { id: "dopeduka", name: "DopeDuka", currency: "KES" };
   let catalog: Product[] = [];
   let categories: Category[] = [];
   try {
@@ -27,7 +27,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const category = categoryList.find((item) => normalize(item.slug || item.name) === slug);
 
   if (category) {
-    return <CatalogPage store={storeInfo} products={productList} categories={categoryList} activeCategory={category.name} title={category.name} intro={category.description || `Explore our hand-picked ${category.name.toLowerCase()} collection.`} />;
+    return <CatalogPage store={storeInfo} products={productList} categories={categoryList} activeCategory={category.name} title={category.name} intro={category.description || `${category.name} from our own boma and trusted farms around Juja — vaccinated, recorded and ready to collect.`} />;
   }
 
   const searchTerms = slug.split("-").filter((term) => term.length > 2);
@@ -37,5 +37,5 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   });
 
   const title = prettifySlug(slug);
-  return <CatalogPage store={storeInfo} products={matchedProducts.length ? matchedProducts : productList} categories={categoryList} title={title} intro={`Browse our ${title.toLowerCase()} collection — phones, accessories and more selected for you.`} />;
+  return <CatalogPage store={storeInfo} products={matchedProducts.length ? matchedProducts : productList} categories={categoryList} title={title} intro={`Browse our ${title.toLowerCase()} — vaccinated stock, priced from the farm gate.`} />;
 }

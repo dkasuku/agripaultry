@@ -17,7 +17,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
       <div className="pb-24 sm:pb-28">{children}</div>
       <FloatingCartButton />
       <CartToast />
-      <AgentPanel storeName="Alicia Phone Place" />
+      <AgentPanel storeName="DopeDuka" />
     </CartProvider>
   );
 }

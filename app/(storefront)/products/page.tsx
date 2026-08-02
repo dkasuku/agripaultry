@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
-  let storeInfo: StoreInfo = { id: "alicia-phone-store", name: "Alicia Phone Store", currency: "KES" };
+  let storeInfo: StoreInfo = { id: "dopeduka", name: "DopeDuka", currency: "KES" };
   let catalog: Product[] = [];
   let categories: Category[] = [];
   try {
@@ -26,7 +26,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       products={catalog.length ? catalog : fallbackProducts}
       categories={categories.length ? categories : fallbackCategories}
       title="All Products"
-      intro="Browse our complete collection of phones, audio, accessories and devices."
+      intro="Browse the full DopeDuka list — chicks, chicken, ducks, turkeys, eggs, goats, sheep, rabbits, feeds and farm inputs."
       initialQuery={q}
     />
   );

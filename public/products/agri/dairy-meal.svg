@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="dairy-meal illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2F8F1"/>
+      <stop offset="100%" stop-color="#DFEFE1"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="668" rx="208" ry="30" fill="#0F3D26" opacity="0.13"/><g transform="translate(400 400) scale(1)">
+      <path d="M-150 -120 q34 -40 150 -40 q116 0 150 40 l24 320 q-174 34 -348 0 z" fill="#CFE0C4"/>
+      <path d="M-150 -120 q34 -40 150 -40 q116 0 150 40 l24 320 q-174 34 -348 0 z" fill="url(#clothShade)"/>
+      <path d="M-150 -120 q34 -40 150 -40 q116 0 150 40 q-150 42 -300 0 z" fill="#b2c1a9"/>
+      <path d="M-104 -152 q104 -34 208 0" stroke="#899481" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <rect x="-118" y="16" width="236" height="132" rx="16" fill="#FFFDF4" opacity="0.95"/>
+      <rect x="-118" y="16" width="236" height="34" rx="16" fill="#1F5E33"/>
+      <text x="0" y="42" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF">DOPEDUKA</text>
+      <text x="0" y="98" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="34" font-weight="bold" fill="#26331F">DAIRY MEAL</text>
+      <text x="0" y="130" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="22" fill="#5C6B52">Goats & sheep</text>
+    </g>
+</svg>

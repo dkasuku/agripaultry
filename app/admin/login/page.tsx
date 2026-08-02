@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/Phoneplacelg.png" alt="Alicia Phone Place" className="mx-auto h-20 w-auto object-contain" />
+          <img src="/Phoneplacelg.png" alt="DopeDuka" className="mx-auto h-20 w-auto object-contain" />
           <h1 className="mt-6 font-display text-2xl font-black text-[#0f172a]">Admin Login</h1>
           <p className="mt-2 text-sm text-[#64748b]">Enter your password to access the admin panel</p>
         </div>
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
         </form>
 
         <p className="mt-6 text-center text-xs text-[#94a3b8]">
-          Alicia Phone Place · Admin Panel
+          DopeDuka · Admin Panel
         </p>
       </div>
     </main>

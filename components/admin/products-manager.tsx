@@ -271,8 +271,8 @@ export function ProductsManager({
           <span className="mr-1 text-xs font-medium text-[#64748b]">Type</span>
           {([
             { id: "all", label: "All" },
-            { id: "sale", label: "Cash" },
-            { id: "rental", label: "Lipa Pole Pole" },
+            { id: "sale", label: "Ready today" },
+            { id: "rental", label: "Pre-order" },
           ] as const).map((option) => (
             <Button
               key={option.id}
@@ -336,7 +336,7 @@ export function ProductsManager({
                   </TableCell>
                   <TableCell>
                     <Badge variant={p.product_type === "rental" ? "default" : "outline"} className="text-[10px]">
-                      {p.product_type === "rental" ? "Lipa Pole Pole" : "Sale"}
+                      {p.product_type === "rental" ? "Pre-order" : "Ready today"}
                     </Badge>
                   </TableCell>
                   <TableCell>
@@ -463,15 +463,15 @@ export function ProductsManager({
                   onChange={(e) => setForm({ ...form, product_type: e.target.value })}
                   className="flex h-10 w-full rounded-md border border-[#166534]/30 bg-white px-3 py-2 text-sm"
                 >
-                  <option value="sale">Sale (one-time purchase)</option>
-                  <option value="rental">Lipa Pole Pole (rental / pay slowly)</option>
+                  <option value="sale">Ready today (ships from stock)</option>
+                  <option value="rental">Pre-order batch (booked ahead)</option>
                 </select>
               </div>
               {form.product_type === "rental" && (
                 <div className="grid gap-2">
-                  <Label htmlFor="rental_terms">Rental terms</Label>
-                  <Input id="rental_terms" value={form.rental_terms} onChange={(e) => setForm({ ...form, rental_terms: e.target.value })} placeholder="e.g. KES 500/day for 365 days" />
-                  <p className="text-xs text-[#94a3b8]">Shown on the product page under the Lipa Pole Pole badge.</p>
+                  <Label htmlFor="rental_terms">Batch terms</Label>
+                  <Input id="rental_terms" value={form.rental_terms} onChange={(e) => setForm({ ...form, rental_terms: e.target.value })} placeholder="e.g. Booked per batch of 50 · collect on the hatch date" />
+                  <p className="text-xs text-[#94a3b8]">Shown on the product page under the Pre-order badge.</p>
                 </div>
               )}
             </div>

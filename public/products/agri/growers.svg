@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="growers illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2F8F1"/>
+      <stop offset="100%" stop-color="#DFEFE1"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="clothShade" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F3D26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="666" rx="220" ry="30" fill="#0F3D26" opacity="0.13"/><g transform="translate(330 486) scale(1.06)">
+      <!-- tail -->
+      <path d="M-64 -34 q-46 -18 -58 -62 q42 10 66 34 z" fill="#976e3f"/>
+      <!-- body -->
+      <ellipse cx="0" cy="0" rx="82" ry="70" fill="#B4834B"/>
+      <ellipse cx="0" cy="0" rx="82" ry="70" fill="url(#bodyShade)"/>
+      <!-- wing -->
+      <path d="M-14 -12 q52 -20 70 24 q-38 30 -70 6 z" fill="#976e3f" opacity="0.75"/>
+      <!-- head -->
+      <circle cx="42" cy="-58" r="42" fill="#B4834B"/>
+      <circle cx="42" cy="-58" r="42" fill="url(#bodyShade)"/>
+      
+      <circle cx="58" cy="-66" r="7" fill="#22201C"/>
+      <circle cx="60.5" cy="-68.5" r="2.4" fill="#FFFFFF" opacity="0.85"/>
+      <!-- beak -->
+      <path d="M78 -56 l30 10 l-30 12 z" fill="#F0A62E"/>
+      <!-- legs -->
+      <path d="M-14 62 l-4 40 m4 -40 l14 40" stroke="#D98F2C" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M-22 102 h22 m-8 0 l12 10 m-12 -10 l10 -12" stroke="#D98F2C" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M2 102 h22 m-8 0 l12 10 m-12 -10 l10 -12" stroke="#D98F2C" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g><g transform="translate(486 420) scale(0.9)">
+      <!-- tail -->
+      <path d="M-64 -34 q-46 -18 -58 -62 q42 10 66 34 z" fill="#a9885a"/>
+      <!-- body -->
+      <ellipse cx="0" cy="0" rx="82" ry="70" fill="#C9A26B"/>
+      <ellipse cx="0" cy="0" rx="82" ry="70" fill="url(#bodyShade)"/>
+      <!-- wing -->
+      <path d="M-14 -12 q52 -20 70 24 q-38 30 -70 6 z" fill="#a9885a" opacity="0.75"/>
+      <!-- head -->
+      <circle cx="42" cy="-58" r="42" fill="#C9A26B"/>
+      <circle cx="42" cy="-58" r="42" fill="url(#bodyShade)"/>
+      
+      <circle cx="58" cy="-66" r="7" fill="#22201C"/>
+      <circle cx="60.5" cy="-68.5" r="2.4" fill="#FFFFFF" opacity="0.85"/>
+      <!-- beak -->
+      <path d="M78 -56 l30 10 l-30 12 z" fill="#F0A62E"/>
+      <!-- legs -->
+      <path d="M-14 62 l-4 40 m4 -40 l14 40" stroke="#D98F2C" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M-22 102 h22 m-8 0 l12 10 m-12 -10 l10 -12" stroke="#D98F2C" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M2 102 h22 m-8 0 l12 10 m-12 -10 l10 -12" stroke="#D98F2C" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+</svg>

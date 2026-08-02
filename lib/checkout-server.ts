@@ -1,9 +1,9 @@
 import type { Cart } from "@/lib/api/types";
 import type { OrderSummary } from "@/lib/whatsapp";
 
-export const CART_COOKIE = "alicia_cart";
-export const PENDING_ORDER_COOKIE = "alicia_pending_order";
-export const LAST_ORDER_COOKIE = "alicia_last_order";
+export const CART_COOKIE = "dopeduka_cart";
+export const PENDING_ORDER_COOKIE = "dopeduka_pending_order";
+export const LAST_ORDER_COOKIE = "dopeduka_last_order";
 
 const API_URL = process.env.API_URL || "http://localhost:5000";
 

@@ -99,7 +99,7 @@ export function DeliveryMap({
         icon: L.divIcon({ html: pin("#0f172a", "A"), className: "", iconSize: [26, 26], iconAnchor: [13, 13] }),
       })
         .addTo(map)
-        .bindTooltip("Alicia Phone Place · Juja Square, Juja Town");
+        .bindTooltip("DopeDuka · Juja Square, Juja Town");
 
       map.on("click", (event: LeafletNS.LeafletMouseEvent) =>
         onChangeRef.current({ lat: event.latlng.lat, lng: event.latlng.lng }),

@@ -4,7 +4,7 @@ import { TrackDelivery } from "@/components/track-delivery";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Track your delivery · Alicia Phone Place",
+  title: "Track your delivery · DopeDuka",
   description: "Follow your order from the shop in Juja town to your door.",
 };
 

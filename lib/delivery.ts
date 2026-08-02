@@ -5,7 +5,7 @@ export interface LatLng {
 
 /** Juja Square, Juja town — every delivery is measured and priced out from here. */
 export const SHOP_LOCATION: LatLng = { lat: -1.1018, lng: 37.0144 };
-export const SHOP_LABEL = "Alicia Phone Place · Juja Square, Juja Town";
+export const SHOP_LABEL = "DopeDuka · Juja Square, Juja Town";
 
 /** Distance at which we stop calling it "Juja town". */
 export const JUJA_TOWN_KM = 3;

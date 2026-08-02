@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
-  let storeInfo: StoreInfo = { id: "alicia-phone-store", name: "Alicia Phone Store", currency: "KES" };
+  let storeInfo: StoreInfo = { id: "dopeduka", name: "DopeDuka", currency: "KES" };
   let catalog: Product[] = [];
   let categories: Category[] = [];
   try {
@@ -16,5 +16,5 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     if (productsResult.status === "fulfilled") catalog = productsResult.value;
     if (categoriesResult.status === "fulfilled") categories = categoriesResult.value;
   } catch {}
-  return <CatalogPage store={storeInfo} products={catalog.length ? catalog : fallbackProducts} categories={categories.length ? categories : fallbackCategories} title="Shop all technology" intro="Browse our current collection of phones, audio, accessories and devices selected for everyday life." initialQuery={q} />;
+  return <CatalogPage store={storeInfo} products={catalog.length ? catalog : fallbackProducts} categories={categories.length ? categories : fallbackCategories} title="Shop all livestock" intro="Chicks, chicken, ducks, turkeys, eggs, goats, sheep, rabbits and the feeds to raise them — everything DopeDuka has on the farm today." initialQuery={q} />;
 }
